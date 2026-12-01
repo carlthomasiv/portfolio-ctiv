@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import profile from "@/data/profile.json";
 import { DM_Serif_Display, DM_Sans, DM_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -36,32 +37,27 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const siteTitle = "Carl Thomas | Design Leader, AI & Developer Experience";
+const siteDescription = `${profile.title} at ${profile.employer}, based in the ${profile.location}. Designing AI-native software development experiences and turning complex technology into human agency.`;
+
 export const metadata: Metadata = {
-  title: "Carl Thomas — Systems Architect & Principal Product Designer",
-  description:
-    "Architecting the infrastructure of design. Specializing in AI-native workflows, developer experience (DX), and agentic systems.",
+  title: siteTitle,
+  description: siteDescription,
   metadataBase: new URL("https://www.carlthomasiv.com"),
   openGraph: {
-    title: "Carl Thomas — Systems Architect",
-    description: "Building mission control for developers and their AI agents.",
+    title: siteTitle,
+    description: siteDescription,
     url: "https://www.carlthomasiv.com",
-    siteName: "Carl Thomas",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Carl Thomas — Systems Architect & Principal Product Designer",
-      },
-    ],
+    siteName: profile.name,
+    images: [{ url: "/images/headshot.jpg", alt: profile.name }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Carl Thomas — Systems Architect",
-    description: "Building mission control for developers and their AI agents.",
-    images: ["/og-image.png"],
+    card: "summary",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/images/headshot.jpg"],
   },
 };
 

@@ -1,133 +1,18 @@
 "use client";
 
+import profile from "@/data/profile.json";
+
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Download, ExternalLink } from "lucide-react";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const experience = [
-  {
-    role: "Principal Product Designer & Technologist",
-    company: "Ona",
-    period: "Aug 2025 – Present",
-    location: "Austin, TX (Remote)",
-    bullets: [
-      "Spearheaded the redesign of Ona Conversations, pivoting from a chat interface to a scalable multi-agent orchestration experience; optimized architecture to prune 2,000+ lines of legacy code and achieved a 13.6% reduction in execution runtime with a 17.8% lift in daily throughput within 14 days.",
-      "Launched Ona Automations, transforming usage into a high-leverage layer. Achieved 99.7% execution rate over 15k+ runs, reclaiming 3,800 hours by automating audits into 20-minute sessions.",
-      "Architected and launched a comprehensive Design System to align engineering on code standards and craft; accelerated frontend velocity by 35% and ensured 1:1 brand parity across the entire Ona ecosystem.",
-      "Operated as a Design Technologist bridging design and production; implemented production Next.js and Tailwind CSS code to resolve UI paper cuts and ship high-fidelity features, directly accelerating sprint velocity and technical alignment.",
-    ],
-  },
-  {
-    role: "Head of Design",
-    company: "Neon",
-    period: "Jul 2024 – May 2025",
-    location: "Remote",
-    bullets: [
-      "Built the design org from zero. Hired, structured, and set the culture for a team tasked with turning serverless Postgres into a product developers actually wanted to use.",
-      "Contributed to 200%+ ARR growth by owning the design strategy for activation and onboarding: cleaner mental models, faster time-to-value, less friction between signup and first query.",
-      "Cut the concept-to-prototype cycle by 40% by integrating AI tools (Devin, v0) into the team workflow. Gave designers code-level autonomy and more time on product thinking.",
-    ],
-  },
-  {
-    role: "Senior Staff Product Designer",
-    company: "Kong",
-    period: "Feb 2024 – Jul 2024",
-    location: "Remote",
-    bullets: [
-      "Defined the PLG motion for Kong Konnect: self-serve trial flows that converted enterprise prospects without high-touch sales. 17% lift in trial-to-paid conversion, 40% drop in support tickets.",
-      "Led end-to-end UX for Kong Serverless Gateways. Turned complex infrastructure management into a zero-to-one deployment experience developers could complete in minutes.",
-      "Designed the Kong Learning Hub, a developer-first education portal built to reduce time-to-value and drive organic adoption across Konnect.",
-    ],
-  },
-  {
-    role: "Design Manager, Growth",
-    company: "Postman",
-    period: "Jan 2022 – Jan 2024",
-    location: "Remote",
-    bullets: [
-      "Built the first Growth Design function at Postman. Hired the team, established the practice, and created the experimentation framework that ran across onboarding and collaboration.",
-      "Shipped the PLG work that contributed to Postman crossing $100M ARR: activation improvements, collaboration nudges, and the onboarding flows that turned signups into engaged teams.",
-      "Partnered with Engineering to standardize in-app telemetry, creating the first unified quantitative baseline for PLG decisions across the platform.",
-    ],
-  },
-  {
-    role: "Senior Product Designer",
-    company: "Meta",
-    period: "Apr 2020 – Jan 2022",
-    location: "Austin, TX",
-    bullets: [
-      "20%+ engagement lift running experiments across buyer and seller flows in Facebook Commerce. Surfaces where small design decisions produced measurable outcomes at scale.",
-      "Designed and governed scalable UI frameworks for Meta's internal enterprise suite, reducing technical debt across complex, data-heavy workflows.",
-      "Used high-fidelity prototypes to simulate product logic and state changes. Secured executive buy-in on high-risk features by showing the vision rather than describing it.",
-    ],
-  },
-  {
-    role: "Interaction Designer II",
-    company: "Google",
-    period: "Jun 2018 – Apr 2020",
-    location: "Kirkland, WA",
-    bullets: [
-      "0-to-1 design for Resource Manager in Android Studio, standardizing the asset workflow for a community of 2.5M+ developers. Cut upload time by 50%.",
-      "Shipped GPU debugging and profiling tools including Android GPU Inspector and GAPID. Translated dense GPU telemetry into readable visuals that helped developers cut app launch times by 15%.",
-      "Built the first shared design system across Android Studio and represented the developer tooling vision at Google I/O and GDC.",
-    ],
-  },
-  {
-    role: "Designer II",
-    company: "Microsoft",
-    period: "Jul 2014 – Jun 2018",
-    location: "Redmond, WA",
-    bullets: [
-      "0-to-1 UX for Azure SQL Data Warehouse and Elastic Database Pools. Brought two flagship Azure data products from concept to general availability.",
-      "Founded the cross-team design system that became the documentation and pattern standard across Azure, improving design-to-dev efficiency by 40%.",
-      "Started as a contractor. Converted to full-time on the strength of the work.",
-    ],
-  },
-];
+const experience = profile.experience;
 
-const publications = [
-  {
-    title: "Designing for Collaboration: How we rethought Ona conversations",
-    role: "Author",
-    publisher: "Ona",
-    href: "https://ona.com/stories/redesigning-ona-conversations",
-  },
-  {
-    title: "Designing Automations: a new operating model for engineering at scale",
-    role: "Author",
-    publisher: "Ona",
-    href: "https://ona.com/stories/designing-automations",
-  },
-  {
-    title: "Designers Who Code: Can AI End Your Papercut Backlog?",
-    role: "Co-Author",
-    publisher: "Neon.tech",
-    href: "https://neon.com/blog/designers-who-code",
-  },
-  {
-    title: "Understanding Growth Design",
-    role: "Author",
-    publisher: "Medium",
-    href: "https://medium.com/@carlthomasiv/understanding-growth-design-5663b93a596c",
-  },
-];
+const publications = profile.publications;
 
-const skills = [
-  "Generative AI Product Strategy",
-  "Human-AI Interaction Design",
-  "Design Leadership & Org Scaling",
-  "Product Strategy & Vision",
-  "Growth & Monetization (PLG)",
-  "Data-Driven Experimentation",
-  "Design Operations",
-  "Design Systems at Scale",
-  "Developer Tooling",
-  "Infrastructure UX",
-  "B2B / SaaS",
-  "Enterprise Platform Design",
-];
+const skills = profile.skills;
 
 export function ResumeContent() {
   return (
@@ -149,10 +34,10 @@ export function ResumeContent() {
                 Carl Thomas
               </h1>
               <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: "15px", color: "var(--text-muted)", margin: "0 0 16px" }}>
-                Principal Product Designer & Technologist
+                {profile.title} at {profile.employer}
               </p>
               <p style={{ fontFamily: "var(--font-dm-mono)", fontSize: "12px", letterSpacing: "0.04em", color: "var(--text-muted)" }}>
-                carlthomasiv@gmail.com · Austin, TX
+                {profile.contacts.email} · {profile.location}
               </p>
             </motion.div>
 

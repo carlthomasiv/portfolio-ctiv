@@ -1,5 +1,7 @@
 "use client";
 
+import profile from "@/data/profile.json";
+
 import { motion } from "framer-motion";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -48,13 +50,13 @@ export function Hero() {
           >
             Currently designing at{" "}
           <a
-            href="https://ona.com"
+            href={profile.employerUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="link-hover"
             style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
           >
-            Ona
+            {profile.employer}
           </a>
           </span>
         </motion.div>
@@ -75,8 +77,7 @@ export function Hero() {
             margin: 0,
           }}
         >
-          I build for the reality beyond the demo. I design the systems that
-          turn complex technology into human agency.
+          {profile.headline}
         </motion.h1>
 
         {/* Intro */}
@@ -93,9 +94,8 @@ export function Hero() {
             margin: 0,
           }}
         >
-          I&apos;m Carl Thomas, a design leader with a decade building tools for
-          developers and AI agents. Currently leading design at Ona. Before
-          that: Neon, Kong, Postman, Google, Microsoft.
+          I&apos;m Carl Thomas, a design leader at {profile.employer}. I&apos;ve spent my career turning complex technology into products people can understand, trust, and confidently use. Today, my focus is on how AI is transforming the way we build software.
+          Based in the San Francisco Bay Area.
         </motion.p>
 
       </div>

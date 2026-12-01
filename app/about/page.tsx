@@ -3,7 +3,7 @@ import { AboutContent } from "@/components/AboutContent";
 
 export const metadata = {
   title: "About — Carl Thomas",
-  description: "Design leader with 13 years at the infrastructure layer: developer tools, AI platforms, and the complex systems engineers trust to work.",
+  description: "Carl Thomas is a design leader and Member of Design Staff at OpenAI, focused on the evolution of software development in the age of AI.",
 };
 
 export default function AboutPage() {

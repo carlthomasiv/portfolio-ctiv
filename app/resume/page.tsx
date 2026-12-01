@@ -3,7 +3,7 @@ import { ResumeContent } from "@/components/ResumeContent";
 
 export const metadata = {
   title: "Resume — Carl Thomas",
-  description: "Principal Product Designer with 13 years at the infrastructure layer: developer tools, AI platforms, and the complex systems engineers trust to work.",
+  description: "Experience and selected work from Carl Thomas, Member of Design Staff at OpenAI. AI-native software development, product strategy, information architecture, and developer experience.",
 };
 
 export default function ResumePage() {

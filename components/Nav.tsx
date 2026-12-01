@@ -1,5 +1,7 @@
 "use client";
 
+import profile from "@/data/profile.json";
+
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
@@ -388,14 +390,14 @@ export function Nav() {
                     <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: "#22c55e" }} />
                   </span>
                   <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-muted)" }}>
-                    Currently designing at Ona
+                    Currently designing at {profile.employer}
                   </span>
                 </div>
                 <div className="flex items-center gap-4">
                   {[
-                    { label: "LinkedIn", href: "https://linkedin.com/in/carlthomas" },
-                    { label: "Bluesky",  href: "https://bsky.app/profile/carlthomas.bsky.social" },
-                    { label: "Email",    href: "mailto:carl@carlthomas.design" },
+                    { label: "LinkedIn", href: profile.contacts.linkedin },
+                    { label: "Bluesky",  href: profile.contacts.bluesky },
+                    { label: "Email",    href: profile.contacts.mailto },
                   ].map(({ label, href }) => (
                     <a
                       key={label}

@@ -7,8 +7,16 @@ import { AnimatePresence } from "framer-motion";
 import { allProjects } from "@/data/work-projects";
 import type { Project } from "@/data/work-projects";
 
-const HOMEPAGE_COUNT = 5;
-const featuredProjects = allProjects.slice(0, HOMEPAGE_COUNT);
+const FEATURED_SLUGS = [
+  "ona-conversations",
+  "automations",
+  "console-navigation",
+  "serverless-gateways",
+  "layout-inspector",
+] as const;
+const featuredProjects = FEATURED_SLUGS.flatMap((slug) =>
+  allProjects.filter((project) => project.slug === slug)
+);
 
 function CompanyTag({ company }: { company: string }) {
   const [hovered, setHovered] = useState(false);
@@ -247,7 +255,7 @@ export function WorkList() {
             textTransform: "uppercase",
             color: "var(--text-muted)",
           }}>
-            Case Studies
+            Selected Work
           </span>
           <Link
             href="/work"
