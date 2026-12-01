@@ -85,7 +85,7 @@ export function AboutContent() {
                   letterSpacing: "-0.01em",
                 }}
               >
-                The value of the frontier is what it enables people to do.
+                The promise of the frontier lies in what it unlocks for humanity.
               </motion.h1>
 
               <motion.p
