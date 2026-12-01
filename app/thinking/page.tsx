@@ -3,7 +3,7 @@ import { ThinkingContent } from "@/components/ThinkingContent";
 
 export const metadata = {
   title: "Thinking — Carl Thomas",
-  description: "Essays and posts on design, infrastructure, and AI-native workflows.",
+  description: "Notes and essays on AI-native software development, complex systems, and human agency.",
 };
 
 export default function ThinkingPage() {

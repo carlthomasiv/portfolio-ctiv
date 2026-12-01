@@ -160,7 +160,7 @@ export const posts: Post[] = [
       {
         type: "footnote",
         content:
-          "Next.js 16 App Router, Tailwind CSS v4, Framer Motion 12, TypeScript throughout. Deployed on Vercel. Built with Claude Code over several weeks of evenings. The repository is private for now, but I'm considering opening it as the case studies fill in.",
+          "Next.js 16 App Router, Tailwind CSS v4, Framer Motion 12, TypeScript throughout. Deployed on Vercel. Built with Claude Code over several weeks of evenings. The repository is private for now, but I'm considering opening it as the case studies fill in. (Update, December 2026: the repository and Ona case studies are now public.)",
       },
     ],
   },

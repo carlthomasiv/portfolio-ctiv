@@ -1,0 +1,159 @@
+{
+  "name": "Carl Thomas",
+  "employer": "OpenAI",
+  "employerUrl": "https://openai.com/",
+  "title": "Member of Design Staff",
+  "location": "San Francisco Bay Area, CA",
+  "headline": "Making the future human.",
+  "summary": "Design leader focused on AI-native software development, developer experience, and product architecture. I turn complex technical systems into coherent experiences that help people understand, direct, and confidently use technology.",
+  "contacts": {
+    "email": "carlthomasiv@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/cthomasiv/",
+    "bluesky": "https://bsky.app/profile/ctiv.bsky.social",
+    "mailto": "mailto:carlthomasiv@gmail.com"
+  },
+  "experience": [
+    {
+      "role": "Member of Design Staff",
+      "company": "OpenAI",
+      "period": "Aug 2026 – Present",
+      "location": "San Francisco Bay Area, CA",
+      "note": "Designing AI-native developer experiences across the software development lifecycle, with an emphasis on making complex workflows coherent and dependable.",
+      "bullets": [
+        "Designing AI-native developer experiences across the software development lifecycle, with an emphasis on clarity, cohesion, and human agency.",
+        "Exploring how intelligent agents fit into engineering workflows and help developers work with confidence and control.",
+        "Contributed to the design of Codex Security Cloud, supporting AI-powered vulnerability discovery and remediation workflows."
+      ]
+    },
+    {
+      "role": "Product Designer",
+      "company": "Ona",
+      "period": "Aug 2025 – Aug 2026",
+      "location": "Austin, TX (Remote)",
+      "bullets": [
+        "Led the redesign of Ona Sessions, bringing conversation, code review, and development environments into a shared workspace for work with AI agents.",
+        "Designed Ona Automations, giving teams a clear way to configure background work and understand execution progress and failures.",
+        "Defined product structure and interaction patterns that kept context visible as developers moved between planning and implementation.",
+        "Built working prototypes and contributed production interface code to test product decisions and carry the design through to delivery."
+      ],
+      "note": "Designed agent-native workflows that brought conversation, code review, and development environments into a shared workspace."
+    },
+    {
+      "role": "Head of Design",
+      "company": "Neon",
+      "period": "Jul 2024 – May 2025",
+      "location": "Remote",
+      "bullets": [
+        "Built the design org from zero. Hired, structured, and set the culture for a team tasked with turning serverless Postgres into a product developers actually wanted to use.",
+        "Contributed to 200%+ ARR growth by owning the design strategy for activation and onboarding: cleaner mental models, faster time-to-value, less friction between signup and first query.",
+        "Cut the concept-to-prototype cycle by 40% by integrating AI tools (Devin, v0) into the team workflow. Gave designers code-level autonomy and more time on product thinking."
+      ],
+      "note": "Built the design org from zero. Defined the vision for serverless Postgres as a design-led product and cut the concept-to-prototype cycle by 40% by bringing AI tools into the team workflow."
+    },
+    {
+      "role": "Senior Staff Product Designer",
+      "company": "Kong",
+      "period": "Feb 2024 – Jul 2024",
+      "location": "Remote",
+      "bullets": [
+        "Defined the PLG motion for Kong Konnect: self-serve trial flows that converted enterprise prospects without high-touch sales. 17% lift in trial-to-paid conversion, 40% drop in support tickets.",
+        "Led end-to-end UX for Kong Serverless Gateways. Turned complex infrastructure management into a zero-to-one deployment experience developers could complete in minutes.",
+        "Designed the Kong Learning Hub, a developer-first education portal built to reduce time-to-value and drive organic adoption across Konnect."
+      ],
+      "note": "Architected the PLG motion for Kong Konnect: self-serve onboarding, serverless gateway UX, and developer education that reduced time-to-value."
+    },
+    {
+      "role": "Design Manager, Growth",
+      "company": "Postman",
+      "period": "Jan 2022 – Jan 2024",
+      "location": "Remote",
+      "bullets": [
+        "Built the first Growth Design function at Postman. Hired the team, established the practice, and created the experimentation framework that ran across onboarding and collaboration.",
+        "Shipped the PLG work that contributed to Postman crossing $100M ARR: activation improvements, collaboration nudges, and the onboarding flows that turned signups into engaged teams.",
+        "Partnered with Engineering to standardize in-app telemetry, creating the first unified quantitative baseline for PLG decisions across the platform."
+      ],
+      "note": "Built the first Growth Design org. High-velocity experimentation framework that directly supported the path to $100M ARR."
+    },
+    {
+      "role": "Senior Product Designer",
+      "company": "Meta",
+      "period": "Apr 2020 – Jan 2022",
+      "location": "Austin, TX",
+      "bullets": [
+        "20%+ engagement lift running experiments across buyer and seller flows in Facebook Commerce. Surfaces where small design decisions produced measurable outcomes at scale.",
+        "Designed and governed scalable UI frameworks for Meta's internal enterprise suite, reducing technical debt across complex, data-heavy workflows.",
+        "Used high-fidelity prototypes to simulate product logic and state changes. Secured executive buy-in on high-risk features by showing the vision rather than describing it."
+      ]
+    },
+    {
+      "role": "Interaction Designer II",
+      "company": "Google",
+      "period": "Jun 2018 – Apr 2020",
+      "location": "Kirkland, WA",
+      "bullets": [
+        "0-to-1 design for Resource Manager in Android Studio, standardizing the asset workflow for a community of 2.5M+ developers. Cut upload time by 50%.",
+        "Shipped GPU debugging and profiling tools including Android GPU Inspector and GAPID. Translated dense GPU telemetry into readable visuals that helped developers cut app launch times by 15%.",
+        "Built the first shared design system across Android Studio and represented the developer tooling vision at Google I/O and GDC."
+      ]
+    },
+    {
+      "role": "Designer II",
+      "company": "Microsoft",
+      "period": "Jul 2014 – Jun 2018",
+      "location": "Redmond, WA",
+      "bullets": [
+        "0-to-1 UX for Azure SQL Data Warehouse and Elastic Database Pools. Brought two flagship Azure data products from concept to general availability.",
+        "Founded the cross-team design system that became the documentation and pattern standard across Azure, improving design-to-dev efficiency by 40%.",
+        "Started as a contractor. Converted to full-time on the strength of the work."
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "title": "Designing for Collaboration: How we rethought Ona conversations",
+      "description": "How we stripped away the noise so you and the agent can focus on the same goal.",
+      "role": "Author",
+      "publisher": "Ona",
+      "year": "2026",
+      "href": "https://ona.com/stories/redesigning-ona-conversations"
+    },
+    {
+      "title": "Designing Automations: a new operating model for engineering at scale",
+      "description": "How agent-native workflows change the interface contract between humans and the systems they build — and what that means for the designers shaping those environments.",
+      "role": "Author",
+      "publisher": "Ona",
+      "year": "2025",
+      "href": "https://ona.com/stories/designing-automations"
+    },
+    {
+      "title": "Designers Who Code: Can AI End Your Papercut Backlog?",
+      "description": "An honest look at what happens when designers get code-level autonomy through AI tools — what it unlocks, what it doesn't, and what it changes about the role.",
+      "role": "Co-Author",
+      "publisher": "Neon.tech",
+      "year": "2025",
+      "href": "https://neon.com/blog/designers-who-code"
+    },
+    {
+      "title": "Understanding Growth Design",
+      "description": "Growth design isn't a set of tactics — it's a discipline with its own mental model. A framework for how designers should think about activation, retention, and the moments that matter.",
+      "role": "Author",
+      "publisher": "Medium",
+      "year": "2023",
+      "href": "https://medium.com/@carlthomasiv/understanding-growth-design-5663b93a596c"
+    }
+  ],
+  "skills": [
+    "Information Architecture",
+    "Systems Thinking & Workflow Design",
+    "AI Product Strategy",
+    "Human-AI Interaction Design",
+    "Developer Experience",
+    "Infrastructure UX",
+    "Product Strategy & Vision",
+    "Design Leadership & Team Development",
+    "Working Prototypes & Frontend Development",
+    "Growth & Monetization (PLG)",
+    "Design Systems at Scale",
+    "Enterprise Platform Design"
+  ]
+}

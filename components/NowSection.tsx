@@ -38,10 +38,8 @@ export function NowSection() {
             margin: "0 0 20px",
           }}
         >
-          Right now I&apos;m thinking about trust: specifically, how much of it
-          AI tools have actually earned versus assumed. Watching how background
-          agents and parallel workflows are reshaping what engineering work even
-          needs to be real-time anymore.
+          Right now, I&apos;m thinking about what happens to the software development lifecycle when AI becomes an active participant in it.
+          We&apos;re entering a period where building software is becoming fundamentally different. I&apos;m interested in how design can help developers and organizations navigate that shift, while preserving the understanding and control that good engineering depends on.
         </motion.p>
 
         <motion.div

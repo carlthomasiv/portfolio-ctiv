@@ -215,7 +215,7 @@ export function WorkIndex() {
               margin: 0,
             }}
           >
-            Developer infrastructure, AI platforms, and growth. Work spanning IC contribution, team leadership, and 0-to-1 product design.
+            Selected work across AI-native software development, developer platforms, and cloud infrastructure. From product architecture to adoption and growth.
           </p>
         </section>
 

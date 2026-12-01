@@ -1,5 +1,7 @@
 "use client";
 
+import profile from "@/data/profile.json";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
@@ -82,40 +84,7 @@ function PostThumbnailCanvas() {
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const publications = [
-  {
-    title: "Designing for Collaboration: How we rethought Ona conversations",
-    description: "How we stripped away the noise so you and the agent can focus on the same goal.",
-    role: "Author",
-    publisher: "Ona",
-    year: "2025",
-    href: "https://ona.com/stories/redesigning-ona-conversations",
-  },
-  {
-    title: "Designing Automations: a new operating model for engineering at scale",
-    description: "How agent-native workflows change the interface contract between humans and the systems they build — and what that means for the designers shaping those environments.",
-    role: "Author",
-    publisher: "Ona",
-    year: "2025",
-    href: "https://ona.com/stories/designing-automations",
-  },
-  {
-    title: "Designers Who Code: Can AI End Your Papercut Backlog?",
-    description: "An honest look at what happens when designers get code-level autonomy through AI tools — what it unlocks, what it doesn't, and what it changes about the role.",
-    role: "Co-Author",
-    publisher: "Neon.tech",
-    year: "2024",
-    href: "https://neon.com/blog/designers-who-code",
-  },
-  {
-    title: "Understanding Growth Design",
-    description: "Growth design isn't a set of tactics — it's a discipline with its own mental model. A framework for how designers should think about activation, retention, and the moments that matter.",
-    role: "Author",
-    publisher: "Medium",
-    year: "2023",
-    href: "https://medium.com/@carlthomasiv/understanding-growth-design-5663b93a596c",
-  },
-];
+const publications = profile.publications;
 
 function PublicationRow({ pub, index }: { pub: typeof publications[0]; index: number }) {
   const [hovered, setHovered] = useState(false);
@@ -335,7 +304,7 @@ export function ThinkingContent() {
             className="max-w-2xl"
             style={{ fontFamily: "var(--font-dm-serif-display)", fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 400, lineHeight: 1.1, letterSpacing: "-0.01em", color: "var(--text)", margin: "0 0 16px" }}
           >
-            On design, infrastructure, and how AI changes both.
+            On design, technology, and the future of building software.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -344,7 +313,7 @@ export function ThinkingContent() {
             className="max-w-2xl"
             style={{ fontFamily: "var(--font-dm-sans)", fontSize: "15px", lineHeight: 1.65, color: "var(--text-muted)", margin: 0 }}
           >
-            Essays and posts on the problems worth thinking about — developer experience, AI-native workflows, and what it means to design for experts.
+            Notes and essays on making complex systems understandable, designing for human agency, and how AI is changing the way we work.
           </motion.p>
         </section>
 

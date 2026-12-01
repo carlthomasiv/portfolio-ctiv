@@ -60,7 +60,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Ona Sessions: Moving Work From Chat to PRs",
     description: "Redesigning Ona's core experience around the loop developers actually cared about: ask, review, edit, ship.",
     role: "Principal Product Designer",
-    period: "Shipped May 2026",
+    period: "Shipped April 2026",
     sections: [],
   },
   {

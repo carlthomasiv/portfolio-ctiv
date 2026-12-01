@@ -1,5 +1,7 @@
 "use client";
 
+import profile from "@/data/profile.json";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,72 +9,22 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const experience = [
-  {
-    company: "Ona",
-    role: "Product Designer",
-    period: "Aug 2025 – Present",
-    note: "Designing mission control for developers and their AI agents: agent-native experiences that make multi-agent workflows intuitive and environments instantly ready.",
-  },
-  {
-    company: "Neon",
-    role: "Head of Design",
-    period: "Jul 2024 – May 2025",
-    note: "Built the design org from zero. Defined the vision for serverless Postgres as a design-led product and cut the concept-to-prototype cycle by 40% by bringing AI tools into the team workflow.",
-  },
-  {
-    company: "Kong",
-    role: "Senior Staff Product Designer",
-    period: "Feb 2024 – Jul 2024",
-    note: "Architected the PLG motion for Kong Konnect: self-serve onboarding, serverless gateway UX, and developer education that reduced time-to-value.",
-  },
-  {
-    company: "Postman",
-    role: "Design Manager, Growth",
-    period: "Jan 2022 – Jan 2024",
-    note: "Built the first Growth Design org. High-velocity experimentation framework that directly supported the path to $100M ARR.",
-  },
-];
+const experience = profile.experience.slice(0, 5);
 
-const publications = [
-  {
-    title: "Designing for Collaboration: How we rethought Ona conversations",
-    role: "Author",
-    publisher: "Ona",
-    href: "https://ona.com/stories/redesigning-ona-conversations",
-  },
-  {
-    title: "Designing Automations: a new operating model for engineering at scale",
-    role: "Author",
-    publisher: "Ona",
-    href: "https://ona.com/stories/designing-automations",
-  },
-  {
-    title: "Designers Who Code: Can AI End Your Papercut Backlog?",
-    role: "Co-Author",
-    publisher: "Neon.tech",
-    href: "https://neon.com/blog/designers-who-code",
-  },
-  {
-    title: "Understanding Growth Design",
-    role: "Author",
-    publisher: "Medium",
-    href: "https://medium.com/@carlthomasiv/understanding-growth-design-5663b93a596c",
-  },
-];
+const publications = profile.publications;
 
 const convictions = [
   {
-    label: "Systems over Simplicity",
-    body: "The goal isn't to \"simplify\", it's to make dense systems legible to the experts who depend on them. Engineers don't want their tools dumbed down; they want an interface that respects their mental model. I focus on building the navigational infrastructure that turns cognitive load into creative momentum.",
+    label: "Clarity is a competitive advantage.",
+    body: "When people understand a system, they can do more with it. The underlying architecture of a product is one of the most consequential design decisions we make.",
   },
   {
-    label: "Design is a leadership problem",
-    body: "High-leverage design isn't just about the artifact; it's about the infrastructure of the org. I build the decision frameworks, feedback loops, and research cultures that allow teams to ship with predictable quality. When the system is healthy, the craft scales naturally.",
+    label: "Build beyond the demo.",
+    body: "A breakthrough becomes meaningful when people can depend on it in their everyday work. That's where the hardest and most interesting design problems begin.",
   },
   {
-    label: "Ship fast, learn fast",
-    body: "In complex infrastructure, speed without direction is just technical debt. I prioritize signal quality over raw velocity. A fast experiment that validates a core architectural assumption is worth more than a dozen polished features that don't move the needle.",
+    label: "Progress should empower people.",
+    body: "As intelligent systems take on more responsibility, design must give people meaningful ways to understand, direct, and shape the outcome.",
   },
 ];
 
@@ -133,7 +85,7 @@ export function AboutContent() {
                   letterSpacing: "-0.01em",
                 }}
               >
-                Great design for complex systems doesn&apos;t just simplify them. It makes them feel human.
+                The value of the frontier is what it enables people to do.
               </motion.h1>
 
               <motion.p
@@ -148,7 +100,22 @@ export function AboutContent() {
                   margin: "0 0 20px",
                 }}
               >
-                I&apos;m an Austinite with a deep passion for design. I&apos;ve spent my career in the developer tool space humanizing complex systems. From agentic AI to fine-tuned developer toolkits.
+                I&apos;ve always been fascinated by how things work. I tend to look beneath the surface, understand how the pieces fit together, and find ways to make something complicated feel remarkably natural.
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25, duration: 0.6, ease: EASE }}
+                style={{
+                  fontFamily: "var(--font-dm-sans)",
+                  fontSize: "15px",
+                  lineHeight: 1.75,
+                  color: "var(--text-muted)",
+                  margin: "0 0 20px",
+                }}
+              >
+                That curiosity has shaped my career. From cloud infrastructure and developer tools to autonomous agents and frontier AI, I&apos;ve gravitated toward problems where design can fundamentally change how people work with technology.
               </motion.p>
 
               <motion.p
@@ -163,7 +130,22 @@ export function AboutContent() {
                   margin: "0 0 20px",
                 }}
               >
-                I believe good design is about folding complexity, not hiding it. Building for your customer, not yourself. And that speed only matters if you can react to what users tell you with the same energy you shipped with.
+                Today, I&apos;m a {profile.title} at {profile.employer}, based in the San Francisco Bay Area. My focus is on the evolution of software development and what it means to build alongside increasingly intelligent systems.
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.6, ease: EASE }}
+                style={{
+                  fontFamily: "var(--font-dm-sans)",
+                  fontSize: "15px",
+                  lineHeight: 1.75,
+                  color: "var(--text-muted)",
+                  margin: "0 0 20px",
+                }}
+              >
+                I believe design has an important role in connecting technological progress with human potential. As technology becomes more capable, so should the people using it.
               </motion.p>
 
               <motion.p
@@ -178,7 +160,7 @@ export function AboutContent() {
                   margin: "0 0 28px",
                 }}
               >
-                When I&apos;m not working, I&apos;m usually hiking, traveling, cooking, or woodworking. I love finding new coffee spots and exploring how different cultures approach food. Most weekends you&apos;ll find me doing all of the above with my wife and two dogs.
+                Outside of work, you&apos;ll usually find me hiking, traveling, cooking, woodworking, or exploring new coffee spots with my wife and our two dogs.
               </motion.p>
 
               <motion.p
@@ -192,7 +174,7 @@ export function AboutContent() {
                   color: "var(--text-muted)",
                 }}
               >
-                Ona · Neon · Kong · Postman · Meta · Google · Microsoft
+                {profile.experience.map((item) => item.company).join(" · ")}
               </motion.p>
             </div>
           </div>

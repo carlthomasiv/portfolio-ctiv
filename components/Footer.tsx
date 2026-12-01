@@ -1,5 +1,7 @@
 "use client";
 
+import profile from "@/data/profile.json";
+
 import { motion } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 import { Linkedin, Mail } from "lucide-react";
@@ -15,17 +17,17 @@ function BlueskyIcon() {
 const socialLinks = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/cthomasiv/",
+    href: profile.contacts.linkedin,
     icon: <Linkedin size={15} strokeWidth={1.5} />,
   },
   {
     label: "Bluesky",
-    href: "https://bsky.app/profile/ctiv.bsky.social",
+    href: profile.contacts.bluesky,
     icon: <BlueskyIcon />,
   },
   {
     label: "Email",
-    href: "mailto:carlthomasiv@gmail.com",
+    href: profile.contacts.mailto,
     icon: <Mail size={15} strokeWidth={1.5} />,
   },
 ];
