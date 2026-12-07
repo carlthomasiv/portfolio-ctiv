@@ -79,102 +79,65 @@ export function AutomationFunnel() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.45, delay: i * 0.1, ease: EASE } },
   });
 
-  // Four linear stages: Trigger → Execution → Review → Output
-  const stages = [
-    {
-      step: "01", label: "Trigger", value: "36K+", sub: "events fired",
-    },
-    {
-      step: "02", label: "Execution", value: "99.7%", sub: "trigger-to-run rate",
-    },
-    {
-      step: "03", label: "Review", value: "~457", sub: "of 36K+ needed human review",
-    },
-    {
-      step: "04", label: "Output", split: [
-        { value: "849", sub: "pull requests" },
-        { value: "2,291", sub: "reports" },
-      ],
-    },
-  ];
+  const cardStyle: React.CSSProperties = {
+    background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: "8px",
+    padding: "16px 18px", display: "flex", flexDirection: "column", gap: "10px", minWidth: 0,
+  };
+  const labelStyle: React.CSSProperties = {
+    fontFamily: "var(--font-dm-mono)", fontSize: "10px", fontWeight: 600,
+    letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-muted)",
+  };
+  const detailStyle: React.CSSProperties = {
+    fontFamily: "var(--font-dm-mono)", fontSize: "11px", lineHeight: 1.5, color: "var(--text-muted)",
+  };
 
   return (
-    <div ref={ref} style={{ margin: "40px 0" }}>
-
-      {/* Desktop */}
-      <div className="hidden md:flex" style={{ alignItems: "stretch", gap: "0" }}>
-        {stages.map((s, i) => (
-          <React.Fragment key={s.step}>
-            <motion.div
-              variants={fade(i)}
-              initial="hidden"
-              animate={inView ? "visible" : "hidden"}
-              style={{ flex: 1, background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: "8px", padding: "16px 18px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "8px", position: "relative", zIndex: 1 }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "10px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-muted)" }}>{s.label}</span>
-                <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "10px", color: "var(--text-muted)", opacity: 0.35 }}>{s.step}</span>
-              </div>
-              {"split" in s && s.split ? (
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                  {s.split.map((item, si) => (
-                    <div key={item.sub} style={{ paddingTop: si > 0 ? "10px" : 0, borderTop: si > 0 ? "1px solid var(--border)" : "none" }}>
-                      <StatNumber value={item.value} size={28} />
-                      <div style={{ fontFamily: "var(--font-dm-mono)", fontSize: "10px", fontWeight: 500, letterSpacing: "0.06em", color: "var(--text-muted)", marginTop: "5px" }}>{item.sub}</div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div style={{ marginTop: "auto" }}>
-                  <StatNumber value={"value" in s ? s.value ?? "" : ""} size={34} />
-                  <div style={{ fontFamily: "var(--font-dm-mono)", fontSize: "10px", fontWeight: 500, letterSpacing: "0.06em", color: "var(--text-muted)", marginTop: "5px" }}>{"sub" in s ? s.sub : ""}</div>
-                </div>
-              )}
-            </motion.div>
-            {i < stages.length - 1 && (
-              <motion.div variants={fade(i)} initial="hidden" animate={inView ? "visible" : "hidden"} style={{ display: "flex", alignItems: "center", flexShrink: 0, marginLeft: "-4px", position: "relative", zIndex: 0 }}>
-                <Arrow horizontal />
-              </motion.div>
-            )}
-          </React.Fragment>
-        ))}
+    <figure ref={ref} style={{ margin: "32px 0 40px" }}>
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr]" style={{ alignItems: "stretch" }}>
+        <motion.div variants={fade(0)} initial="hidden" animate={inView ? "visible" : "hidden"} style={cardStyle}>
+          <span style={labelStyle}>01 · Triggers</span>
+          <StatNumber value="36,711" size={34} />
+          <span style={detailStyle}>Recorded trigger events</span>
+        </motion.div>
+        <div className="hidden sm:flex" style={{ flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 10px", gap: "4px" }}>
+          <span style={labelStyle}>99.7%</span>
+          <Arrow horizontal />
+        </div>
+        <div className="flex sm:hidden" style={{ flexDirection: "column", alignItems: "center", gap: "2px", padding: "4px 0" }}>
+          <Arrow />
+          <span style={labelStyle}>99.7% trigger-to-start rate</span>
+        </div>
+        <motion.div variants={fade(1)} initial="hidden" animate={inView ? "visible" : "hidden"} style={cardStyle}>
+          <span style={labelStyle}>02 · Execution</span>
+          <StatNumber value="36,592" size={34} />
+          <span style={detailStyle}>Executions started, not completed</span>
+        </motion.div>
       </div>
-
-      {/* Mobile */}
-      <div className="flex md:hidden" style={{ flexDirection: "column", gap: "0" }}>
-        {stages.map((s, i) => (
-          <React.Fragment key={s.step + "-m"}>
-            <motion.div variants={fade(i)} initial="hidden" animate={inView ? "visible" : "hidden"} style={{ position: "relative", zIndex: 1 }}>
-              <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: "8px", padding: "16px 20px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "10px" }}>
-                  <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "11px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-muted)" }}>{s.label}</span>
-                  <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "10px", color: "var(--text-muted)", opacity: 0.4 }}>{s.step}</span>
-                </div>
-                {"split" in s && s.split ? (
-                  <div style={{ display: "flex", gap: "20px" }}>
-                    {s.split.map((item) => (
-                      <div key={item.sub}>
-                        <StatNumber value={item.value} size={26} />
-                        <div style={{ fontFamily: "var(--font-dm-mono)", fontSize: "10px", fontWeight: 500, color: "var(--text-muted)", marginTop: "4px" }}>{item.sub}</div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
-                    <StatNumber value={"value" in s ? s.value ?? "" : ""} size={30} />
-                    <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "10px", fontWeight: 500, color: "var(--text-muted)" }}>{"sub" in s ? s.sub : ""}</span>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-            {i < stages.length - 1 && (
-              <div style={{ display: "flex", justifyContent: "center", position: "relative", zIndex: 0, marginTop: "-4px" }}><Arrow /></div>
-            )}
-          </React.Fragment>
-        ))}
+      <div style={{ margin: "22px 0 10px", ...labelStyle }}>Other observed activity</div>
+      <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: "12px", alignItems: "stretch" }}>
+        <motion.div variants={fade(2)} initial="hidden" animate={inView ? "visible" : "hidden"} style={cardStyle}>
+          <span style={labelStyle}>Human involvement</span>
+          <StatNumber value="~457" size={30} />
+          <span style={detailStyle}>Intervention signals (proxy)</span>
+        </motion.div>
+        <motion.div variants={fade(3)} initial="hidden" animate={inView ? "visible" : "hidden"} style={cardStyle}>
+          <span style={labelStyle}>Observed outputs</span>
+          <div className="grid grid-cols-2" style={{ gap: "12px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "5px", minWidth: 0 }}>
+              <StatNumber value="849" size={26} />
+              <span style={detailStyle}>Internal PRs opened</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "5px", minWidth: 0 }}>
+              <StatNumber value="2,291" size={26} />
+              <span style={detailStyle}>Inline comments</span>
+            </div>
+          </div>
+        </motion.div>
       </div>
-
-    </div>
+      <figcaption style={{ ...detailStyle, marginTop: "10px" }}>
+        November 2025 to March 2026. Intervention signals and observed outputs are separate measures, not sequential funnel stages or mutually exclusive categories.
+      </figcaption>
+    </figure>
   );
 }
 
@@ -637,118 +600,69 @@ export function NumberedList({ items }: { items: { label: string; description: s
   );
 }
 
-// ─── Use case split ──────────────────────────────────────────────────────────
+// ─── Automation trigger growth ───────────────────────────────────────────────
 
-export function UseCaseSplit() {
+// Historical March 31, 2026 snapshot. Monthly trigger counts, not execution starts.
+const AUTOMATION_MONTHLY_TRIGGERS = [
+  { month: "Nov", count: 1608 },
+  { month: "Dec", count: 2927 },
+  { month: "Jan", count: 8143 },
+  { month: "Feb", count: 8998 },
+  { month: "Mar", count: 15035 },
+];
+
+export function AutomationTriggerTrend() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const EASE_LOCAL: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-  // SVG donut via strokes
-  const r = 36;
-  const sw = 13;
-  const C = 2 * Math.PI * r; // ≈ 226.2
-  const gap = 4; // px gap between segments
-  const seg1 = 0.65 * C - gap;
-  const seg2 = 0.35 * C - gap;
-  // Segment 2 rotation: -90° (start at top) + 65% × 360° = 144°
-  const seg2Rot = -90 + 0.65 * 360;
-
-  const segments = [
-    { label: "Code review", pct: "65%", runs: "10,067 runs", primary: true },
-    { label: "Migrations & CVEs", pct: "35%", runs: "~5,400 runs", primary: false },
-  ];
+  const inView = useInView(ref, { once: true, margin: "-10%" });
+  const maximum = 16000;
+  const ticks = [16000, 12000, 8000, 4000, 0];
+  const x = (i: number) => 10 + i * 20;
+  const y = (n: number) => 100 - (n / maximum) * 100;
+  const points = AUTOMATION_MONTHLY_TRIGGERS.map((entry, i) => [x(i), y(entry.count)]);
+  const line = points.map(([px, py], i) => (i === 0 ? "M" : "L") + px + "," + py).join(" ");
+  const area = line + " L90,100 L10,100 Z";
+  const accent = "var(--green-tag-text)";
+  const labelStyle: React.CSSProperties = {
+    fontFamily: "var(--font-dm-mono)", fontSize: "11px", color: "var(--text-muted)", lineHeight: 1.5,
+  };
 
   return (
-    <div ref={ref} style={{ margin: "8px 0 40px" }}>
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_164px]" style={{ gap: "32px 48px", alignItems: "center" }}>
-
-        {/* Text — left column */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-          transition={{ duration: 0.5, ease: EASE_LOCAL }}
-          style={{ display: "flex", flexDirection: "column", gap: "16px" }}
-        >
-          {([
-            <>We built the templates around library upgrades and security patches. That turned out not to be how people used it.</>,
-            <><strong style={{ fontFamily: "var(--font-dm-serif-display)", fontWeight: 400, color: "var(--text)", fontSize: "1.08em" }}>65% of executions</strong>, <strong style={{ fontFamily: "var(--font-dm-serif-display)", fontWeight: 400, color: "var(--text)", fontSize: "1.08em" }}>over 10,000 runs</strong>, were code review. Not CVE fixes or compliance patches. Engineers found a way to run Ona on every PR and just kept doing it.</>,
-            <><strong style={{ fontFamily: "var(--font-dm-serif-display)", fontWeight: 400, color: "var(--text)", fontSize: "1.08em" }}>88 organizations</strong> skipped templates and built from scratch, adapting the primitives to workflows we hadn&apos;t anticipated.</>,
-            <>That shifted the roadmap. Continuous background review became the next thing to design for.</>,
-          ] as React.ReactNode[]).map((text, i) => (
-            <motion.p
-              key={i}
-              initial={{ opacity: 0, y: 6 }}
-              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
-              transition={{ duration: 0.45, delay: i * 0.07, ease: EASE_LOCAL }}
-              style={{ fontFamily: "var(--font-dm-sans)", fontSize: "15px", lineHeight: 1.75, color: "var(--text-muted)", margin: 0 }}
-            >
-              {text}
-            </motion.p>
-          ))}
-        </motion.div>
-
-        {/* Chart — right column */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.5, delay: 0.2, ease: EASE_LOCAL }}
-          style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}
-        >
-          {/* Donut */}
-          <svg viewBox="0 0 100 100" style={{ width: "100%", maxWidth: "160px", overflow: "visible" }}>
-            {/* Track */}
-            <circle cx="50" cy="50" r={r} fill="none" stroke="var(--border)" strokeWidth={sw} />
-            {/* Segment 1: 65% code review */}
-            <motion.circle
-              cx="50" cy="50" r={r} fill="none"
-              stroke="var(--text)" strokeWidth={sw}
-              strokeLinecap="butt"
-              initial={{ strokeDasharray: `0 ${C}` }}
-              animate={inView ? { strokeDasharray: `${seg1} ${C}` } : { strokeDasharray: `0 ${C}` }}
-              transition={{ duration: 0.8, ease: EASE_LOCAL }}
-              style={{ transform: "rotate(-90deg)", transformOrigin: "50px 50px" }}
-            />
-            {/* Segment 2: 35% migrations */}
-            <motion.circle
-              cx="50" cy="50" r={r} fill="none"
-              stroke="var(--text-muted)" strokeWidth={sw}
-              strokeOpacity={0.25}
-              strokeLinecap="butt"
-              initial={{ strokeDasharray: `0 ${C}` }}
-              animate={inView ? { strokeDasharray: `${seg2} ${C}` } : { strokeDasharray: `0 ${C}` }}
-              transition={{ duration: 0.8, delay: 0.1, ease: EASE_LOCAL }}
-              style={{ transform: `rotate(${seg2Rot}deg)`, transformOrigin: "50px 50px" }}
-            />
-            {/* Center label */}
-            <text x="50" y="46" textAnchor="middle" style={{ fontFamily: "var(--font-dm-serif-display)", fontSize: "18px", fill: "var(--text)" }}>65%</text>
-            <text x="50" y="58" textAnchor="middle" style={{ fontFamily: "var(--font-dm-mono)", fontSize: "7px", fill: "var(--text-muted)", letterSpacing: "0.05em" }}>CODE REVIEW</text>
-          </svg>
-
-          {/* Legend */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px", width: "100%" }}>
-            {segments.map((seg) => (
-              <div key={seg.label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
-                  <div style={{
-                    width: "8px", height: "8px", borderRadius: "50%", flexShrink: 0,
-                    background: seg.primary ? "var(--text)" : "var(--text-muted)",
-                    opacity: seg.primary ? 1 : 0.3,
-                  }} />
-                  <span style={{ fontFamily: "var(--font-dm-mono)", fontSize: "10px", letterSpacing: "0.04em", color: "var(--text-muted)", lineHeight: 1.3 }}>
-                    {seg.label}
-                  </span>
-                </div>
-                <span style={{ fontFamily: "var(--font-dm-serif-display)", fontSize: "14px", color: seg.primary ? "var(--text)" : "var(--text-muted)", flexShrink: 0 }}>
-                  {seg.pct}
-                </span>
+    <figure ref={ref} style={{ margin: "32px 0 40px" }}>
+      <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: "8px", padding: "18px" }}>
+        <div style={{ ...labelStyle, fontSize: "10px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "20px" }}>Monthly trigger volume · Nov 2025–Mar 2026</div>
+        <div style={{ display: "grid", gridTemplateColumns: "30px minmax(0, 1fr)", alignItems: "stretch" }}>
+          <div aria-hidden="true" style={{ position: "relative", marginRight: "6px" }}>
+            {ticks.map(t => (
+              <span key={t} style={{ ...labelStyle, position: "absolute", top: y(t) + "%", right: 0, transform: "translateY(-50%)", fontSize: "10px" }}>{t === 0 ? "0" : t / 1000 + "K"}</span>
+            ))}
+          </div>
+          <div role="img" aria-label="Monthly triggers: November 2025, 1,608; December, 2,927; January 2026, 8,143; February, 8,998; March, 15,035." style={{ position: "relative", height: "clamp(140px, 24vw, 210px)" }}>
+            {ticks.map(t => (
+              <div key={t} aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: y(t) + "%", borderTop: "1px solid var(--border)" }} />
+            ))}
+            <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" style={{ display: "block", overflow: "visible", position: "relative" }}>
+              <motion.path d={area} fill={accent} initial={{ opacity: 0 }} animate={inView ? { opacity: 0.09 } : { opacity: 0 }} transition={{ duration: 0.6, ease: EASE }} />
+              <motion.path d={line} fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={inView ? { pathLength: 1 } : { pathLength: 0 }} transition={{ duration: 1.1, ease: EASE }} />
+            </svg>
+            {points.map(([px, py], i) => (
+              <motion.span key={AUTOMATION_MONTHLY_TRIGGERS[i].month} aria-hidden="true" initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : { opacity: 0 }} transition={{ delay: 0.2 + i * 0.12, duration: 0.25 }} style={{ position: "absolute", left: px + "%", top: py + "%", width: "7px", height: "7px", borderRadius: "50%", background: accent, transform: "translate(-50%, -50%)" }} />
+            ))}
+          </div>
+          <div />
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", marginTop: "12px", textAlign: "center" }}>
+            {AUTOMATION_MONTHLY_TRIGGERS.map(entry => (
+              <div key={entry.month} style={{ ...labelStyle, display: "flex", flexDirection: "column", gap: "2px" }}>
+                <span>{entry.month}</span>
+                <span style={{ color: "var(--text)", fontSize: "10px" }}>{entry.count.toLocaleString("en-US")}</span>
               </div>
             ))}
           </div>
-        </motion.div>
-
+        </div>
       </div>
-    </div>
+      <figcaption style={{ ...labelStyle, marginTop: "10px" }}>
+        Internal telemetry snapshot, March 31, 2026. November was a partial launch month. The comparison shows observed monthly volume, not a month-over-month growth rate.
+      </figcaption>
+    </figure>
   );
 }
 
