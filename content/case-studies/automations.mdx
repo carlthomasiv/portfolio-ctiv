@@ -13,7 +13,7 @@ Automations transformed how the engineering organization managed global changes,
 
 **Outcomes**
 
-<Metrics items={[{ value: "36K+", label: "Executions (5 months)", trend: "up" }, { value: "99.7%", label: "Completed executions" }, { value: "~2.5%", label: "Required review" }, { value: "9×", label: "Month over month growth", trend: "up" }]} />
+<Metrics items={[{ value: "36K+", label: "Execution starts (Nov–Mar)", trend: "up" }, { value: "99.7%", label: "Trigger-to-start rate" }, { value: "9.4×", label: "Monthly trigger growth (Nov–Mar)", trend: "up" }, { value: "849", label: "PRs opened (internal)" }]} />
 
 <SectionLabel>The problem</SectionLabel>
 
@@ -82,17 +82,19 @@ This hybrid approach creates a clear boundary between flexibility and control. B
 
 ## Managing executions
 
-At scale, showing every successful log is just noise. I designed the reporting to treat success as the baseline and aggressively surface only the 10% that need attention. Whether it is a broken CI pipeline or a merge conflict the agent could not resolve, these outliers are promoted to the top of the list. This turns a multi-week manual audit into a 20-minute triage session.
+At scale, showing every successful execution creates noise. I designed the reporting experience around exceptions, giving engineers a clear view of where work had completed and where their attention was needed.
+
+Whether it was a broken build or a merge conflict the agent couldn't resolve, engineers could go directly to the problem without working their way through hundreds of execution logs. The goal was to give engineers a way to oversee the rollout as a whole rather than manage every individual change.
 
 <CaseImage src="/images/work/automations/Execution list.png" alt="Execution list showing run statuses at a glance — success, failure, and in-progress" caption="Execution list: Statuses of all current and previous executions" />
 
 ## Execution reports and sampling
 
-Once an automation finishes across hundreds of repositories, the challenge shifts from "can this run" to "how do I know it won't break production?"
+One of the challenges we encountered was getting engineers comfortable with the idea of running a change across their entire codebase. Even when the underlying system could support that scale, engineers needed a way to understand what the agent was doing before they were willing to expand its scope.
 
-Early adoption data reflected a clear confidence gap. While the system was technically capable of global rollouts, teams initially limited runs to a handful of repositories. Early trigger volume was low as teams cautiously tested what the system would actually do. Teams weren't hitting technical limits. They just had no visibility into what was actually happening across all those repositories.
+I designed the Execution Reports around sampling. Engineers could inspect representative runs, validate the agent's decisions and command outputs, and build confidence in how the automation behaved before reviewing the broader rollout.
 
-I designed the Execution Reports to close this gap. By introducing sampling, the UI surfaces representative runs first. This allows engineers to validate agent behavior and command outputs in real-time before committing to a full-scale merge. As that visibility became the baseline, monthly automation volume grew 9x from launch to month five. Providing a verifiable history turned the system from an experimental tool into a trusted part of the daily engineering workflow.
+The more work we delegate to agents, the more intentional we need to be about how engineers stay in control of that work.
 
 <Slideshow images={[{ src: "/images/work/automations/2.2 [Proposal] Automations_ Breadcrumbs - Execution Details.png", alt: "Execution details showing sampled runs, status, and what needs review", caption: "1. Execution Report: viewing runs and their status" }, { src: "/images/work/automations/2.3b.1 [Proposal] Automations_ Breadcrumbs - Execution Details.png", alt: "Drilling into a failed execution", caption: "2. Execution Report: Drilling into a failed execution" }]} />
 
@@ -125,37 +127,40 @@ Engineers could provide migration notes, step away, and come back to review test
 
 <SectionLabel>Outcomes</SectionLabel>
 
-Automations matured from a high-touch creation tool into a background layer of the engineering workflow. Over the first four months, trigger volume grew **10x** and the intervention rate stayed under **2%**. Engineers went from running cautious five-repo tests to trusting the system with their full codebase.
+## From a creation tool to a background workflow
+
+Between November 2025 and March 2026, monthly trigger volume grew from 1,608 to 15,035, a **9.4×** increase relative to the partial launch month. Across that period, we recorded 36,711 triggers and 36,592 execution starts, a **99.7%** trigger-to-start rate.
+
+<AutomationTriggerTrend />
+
+What interested me about this growth was the opportunity it represented. Once an engineer had defined and validated a workflow, that work could continue in the background without them needing to initiate it each time.
 
 <AutomationFunnel />
 
-## Output split
-
-The platform branched its output based on the specific engineering intent:
-
-- **849 pull requests** were opened to execute active changes.
-- **2,291 reports** were surfaced to provide oversight on existing workflows. The majority of the value came from the agent performing continuous health checks and surfacing visibility, not just writing code.
-
 ## Human involvement
 
-Out of 36,000+ triggers, **only ~457 runs** required human intervention. By surfacing only the outliers, the platform turned a multi-week manual audit into a 20-minute triage session. Engineers stopped babysitting every run and started supervising the results.
+Our internal telemetry recorded approximately **457 automation-related intervention signals**. This was a proxy for human involvement, rather than a count of distinct executions that required review.
 
-## Growth reflects trust
-
-Monthly automation volume grew **9x** from launch to month five. What started as cautious experimentation became part of the daily engineering workflow.
+The reporting and debugging experiences were designed around those moments. Engineers could understand where an execution stopped, inspect its context, and step back into the work when their judgment was needed.
 
 ## What engineers actually used it for
 
-<UseCaseSplit />
+We originally approached Automations through the lens of large-scale migrations, dependency upgrades, and security patches. Code review emerged as another important direction for the product.
 
-<Callout info>Note: Metrics reflect internal engineering usage where full system visibility and telemetry were available to measure end-to-end impact.</Callout>
+A migration might happen once every few months. Code review is part of the day-to-day engineering workflow. Automations gave teams a way to embed that work into their existing development lifecycle.
+
+Within the available output telemetry, we recorded **849 pull requests opened** in internal repositories and **2,291 inline comments**. These counts reflect different types of output, rather than an exhaustive breakdown of executions or evidence that every change was merged.
+
+In February 2026, [Ona reported](https://ona.com/stories/automating-code-review) that teams using its code review automation saw a 50% reduction in time spent on pull requests and an 88% acceptance rate for agent-generated comments. That gave us a useful perspective on where Automations could go next, as a continuous layer of the engineering workflow.
+
+<Callout info>Usage figures are from a March 31, 2026 internal telemetry snapshot covering November 2025 through March 2026. November was a partial launch month. Execution starts measure initiation, not completion or successful rollout. Intervention signals are a proxy, and output visibility is limited; these figures are not a measure of all customer-side activity. The code review outcomes are separately reported by Ona.</Callout>
 
 <SectionLabel>Reflection</SectionLabel>
 
 Automations presented an interesting challenge for the team and myself. We needed to build trust through autonomy and parallelism. If done right it would make every decision have downstream effects across hundreds of repositories.
 
 - Trust comes from legibility. When the system runs autonomously across hundreds of codebases, engineers need to see what happened and whether they should care. That was harder to design than any individual feature.
-- Migrations make for a compelling demo. Code review was what people actually ran every day. The templates that felt like small utilities turned out to be the ones that stuck.
+- Migrations gave us a compelling starting point. Recurring workflows like code review helped us see a much broader opportunity for the product.
 - Excitement doesn't equate to action. In production, customers were still hesitant to run automations at full scale. Model variance and the stakes of parallel changes create real friction. Automations moves the vision forward, but closing that gap is the real work.
 
 <ArticleCard href="https://ona.com/stories/introducing-automations" label="Introducing Automations" description="Launch announcement" image="/images/work/automations/List_of_Automations.avif" />
